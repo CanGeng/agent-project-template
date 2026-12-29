@@ -1,0 +1,54 @@
+[project]
+name = "agent-project-template"
+version = "0.1.0"
+description = "Reusable DIP-based project template with automated governance checks for human + AI agent workflows."
+readme = "README.md"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.repo_audit]
+max_file_lines = 800
+max_files_per_dir = 10
+max_subdirs_per_dir = 10
+ignore_dirs = [
+    ".git",
+    ".venv",
+    "__pycache__",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".mypy_cache",
+    "work",
+]
+ignore_files = [".gitkeep", ".DS_Store"]
+generated_files = []
+require_dry_run_dir = "experiments"
+forbid_tmp_write_dirs = ["src", "experiments"]
+forbidden_name_patterns = [
+    '(?i)(^|_)tmp(_|\d|$)',
+    '(?i)_v\d+_(final|fixed|new|bak|copy)',
+    '(?i)_final_?\d*\.',
+    '(?i)\.(bak|orig)$',
+]
+stdlib_only_layers = ["src.core"]
+
+[tool.repo_audit.dag]
+"src.core" = []
+"src.methods" = ["src.methods"]
+"src.engines" = ["src.core", "src.engines"]
+"src.runtimes" = ["src.core", "src.runtimes"]
+"src.adapters" = ["src.core", "src.methods", "src.adapters"]
+"experiments" = [
+    "src.core",
+    "src.methods",
+    "src.engines",
+    "src.runtimes",
+    "src.adapters",
+    "experiments",
+]

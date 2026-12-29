@@ -1,0 +1,41 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets & local overrides
+.env
+.env.*
+*.pem
+*.key
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Working data, run artifacts, submissions, and archives
+work/data/*
+work/runs/*
+work/baselines/*
+work/submissions/*
+work/archive/*
+
+# Keep directory placeholders and docs
+!work/README.md
+!work/data/.gitkeep
+!work/runs/.gitkeep
+!work/baselines/.gitkeep
+!work/submissions/.gitkeep
+!work/archive/.gitkeep
+
+# Uncomment below if you want to version-control small verified baseline snapshots:
+# !work/baselines/*.json
