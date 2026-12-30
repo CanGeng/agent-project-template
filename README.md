@@ -1,5 +1,7 @@
 # Agent Project Template
 
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](LICENSE)
+
 A lightweight, composable initialization kit designed for **human-directed, AI-agent-executed** workflows. Instead of pre-populating dummy boilerplate or enforcing arbitrary line-count caps, it combines **explicit task modes, behavioral hygiene rules, lightweight experiment tracking, and two orthogonal configuration axes** across software engineering, algorithm competitions, LLM fine-tuning, and scientific computing.
 
 ## Core Design
@@ -39,3 +41,7 @@ A lightweight, composable initialization kit designed for **human-directed, AI-a
 | `base/` | Core engineering rules (`AGENTS.base.md`) and base ignore rules (`gitignore.base`) |
 | `presets/` | 4 code-structure presets (`code_*.md`) + 1 computational-experiment preset (`exp_artifacts.md`) |
 | `templates/` | Blank tracking templates copied on demand (`STATUS.md`, `MANIFEST.csv`, `LOG.md`, `INDEX.md`) |
+
+## License
+
+Licensed under the [MIT + No Capture License (`MITNC-1.1`)](LICENSE) (`SPDX-License-Identifier: LicenseRef-MITNC-1.1`).
