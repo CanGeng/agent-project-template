@@ -1,4 +1,4 @@
-# 通用环境与缓存
+# Environment & caches
 .venv/
 __pycache__/
 *.pyc
@@ -8,19 +8,19 @@ __pycache__/
 .DS_Store
 *.swp
 
-# 密钥与本地配置
+# Secrets & local config
 .env
 .env.*
 !.env.example
 
-# 探索草稿、运行产物与日志（按项目实际情况微调）
+# Exploration scratchpad, runtime outputs & logs (adjust per project)
 lab/
 scratch/
 work/
 runs/
 *.log
 
-# 大体积二进制、权重与压缩包（如需跟踪特定文件请用 ! 豁免）
+# Large binaries, checkpoints & archives (use ! to whitelist tracked assets)
 *.pt
 *.pth
 *.ckpt

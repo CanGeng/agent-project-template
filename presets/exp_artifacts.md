@@ -1,21 +1,21 @@
-## 计算实验记录与文物规范（轴 2：`exp_artifacts = On`）
+## Computational Experiment & Artifact Rules (Axis 2: `exp_artifacts = On`)
 
-适用：需要系统性记录对比过程、保留可复用实验产物或单次运行成本较高的计算实验项目（本地工作站/单卡 GPU 或远端集群均可，如数值模拟、参数扫描、DFT/MD/MC 计算、模型训练）。
+Best for: Computational experiment projects requiring systematic multi-run comparisons, reusable run outputs, or costly executions (on local workstations/GPUs or remote clusters alike: numerical simulation, parameter sweeps, DFT/MD/MC calculations, model training).
 
-> **与日常改代码的核心反转**：`src/` / `scripts/` 代码仍然原地演进（靠 Git 留历史）；但**已经跑过的实验/计算目录是不可篡改的文物**，绝不能原地覆盖配置重跑。
+> **Key Inversion vs. Code Editing**: Code under `src/` or `scripts/` still evolves **in place** (tracked by Git), whereas **completed experiment/run directories are immutable artifacts**—never overwrite their configs or outputs in place to re-run.
 
-### 1. 运行目录与文物封存
-- 每次正式运行使用唯一、不可变的 `run_id`（建议含体系/配置语义或序号）与独立输出目录；需要续跑或改参重跑时，**一律新开 `runN/` 或新 `run_id`**，封存旧目录输入与配置。
-- `run_id` 一经登记在 `MANIFEST.csv` 中永不修改（目录可归档移动，`run_id` 不可变）。
-- 废弃/被替代的运行目录不要直接 `rm -rf`，统一移入 `archive/` 并在 `MANIFEST.csv` 标记 `superseded-by:<new_id>` 或 `invalid`。
+### 1. Immutable Run Directories & Archival
+- Assign every formal run a unique, immutable `run_id` (encoding system/config semantics or sequence number) with its own output directory. To resume or re-run with modified parameters, **always allocate a new `runN/` or `run_id`** and leave prior run inputs/configs intact.
+- Once recorded in `MANIFEST.csv`, a `run_id` never changes (its directory may be moved for archival, but its ID is permanent).
+- Do not `rm -rf` superseded or invalid formal run directories; move them into `archive/` and mark `superseded-by:<new_id>` or `invalid` in `MANIFEST.csv`.
 
-### 2. 单一启动与配置模板
-- 只维护 **1 套标准启动/参数模板**（按次传入独立配置文件或环境变量），**禁止**每换一组参数就复制一份新的 `run_exp_xxx.sh`。
-- 若涉及远端机器或共享集群，启动前显式核对资源、线程上限与队列/租约配额，严禁硬编码已禁用的裸设备号或无管控后台进程。
+### 2. Single Launch & Configuration Template
+- Maintain **one canonical launch/config template** parameterized via config files or environment variables. **Never** clone a new `run_exp_xxx.sh` script per parameter tweak.
+- On shared machines or remote clusters, explicitly verify resource limits, thread counts, and queue/lease quotas before launching; never hardcode forbidden raw device IDs or spawn unmanaged background daemons.
 
-### 3. 运行前门控与台账闭环
-- **运行前必答问题**：在 `LOG.md`（倒序顶部）和 `MANIFEST.csv` 中写清 **「相对于 `parent`，这次改了哪几个参数/代码，为什么？」**——答不上来禁止开跑，杜绝原样重复浪费算力。
-- **`MANIFEST.csv` 受控状态词**：`queued` / `running` / `done` / `failed` / `invalid` / `superseded-by:<id>` / `input-only`。
-- **干净退出 ≠ 真收敛/真成功**：必须核查权威输出日志里的收敛/验收判据后，才允许把状态改为 `done`。
-- **踩坑沉淀**：求解器、数值设置、运行环境或脚本的坑按 `现象 → 原因 → 正确做法` 当场记入 `STATUS.md`（或本文件末节），防止下次重蹈覆辙。
-- **远端同步防覆盖（若涉及远端机器）**：确保根目录所有主控文档（`AGENTS.md`、`STATUS.md`、`MANIFEST.csv`、`LOG.md`、`INDEX.md`）均在同步脚本的保护/排除清单中，防止被远端旧版静默覆盖。
+### 3. Pre-Run Gate & Ledger Closure
+- **Mandatory Pre-Run Question**: Before launching, record in `LOG.md` (top entry) and `MANIFEST.csv`: **"Relative to `parent`, which exact parameters or code changed, and why?"** If you cannot answer this clearly, do NOT launch the run.
+- **Controlled `MANIFEST.csv` Status Vocabulary**: `queued` / `running` / `done` / `failed` / `invalid` / `superseded-by:<id>` / `input-only`.
+- **Clean Exit ≠ True Convergence**: Verify convergence and acceptance criteria inside authoritative output logs before marking a run `done`.
+- **Capture Pitfalls Immediately**: Log solver, numerical, environment, or scripting pitfalls as `Symptom → Cause → Fix` in `STATUS.md` (or the project section of `AGENTS.md`) as soon as they occur.
+- **Protect Master Ledgers During Remote Sync**: If syncing with remote machines, keep all root tracking documents (`AGENTS.md`, `STATUS.md`, `MANIFEST.csv`, `LOG.md`, `INDEX.md`) in rsync/sync exclude lists so stale remote copies never overwrite them silently.

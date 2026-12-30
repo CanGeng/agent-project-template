@@ -1,14 +1,14 @@
-# LOG.md — 实验与计算叙事流水（时间倒序）
+# LOG.md — Experiment Narrative Stream (Reverse-Chronological)
 
-> **规矩**：最新条目放在最上方。**开跑前**先写“改了什么 & 为什么（假设）”，跑完只补 2 行结果与归因。
-> 禁止粘贴大段终端输出；原始日志放 `work/logs/<run_id>.log`，此处只填路径。
-> 文件过长时，在 `GC` 轮次把旧月份整段移入 `archive/`。
+> **Rules**: Prepend newest entries at the top. **Before launching**, write what changed and why (hypothesis); **after completion**, add 2 lines of results and attribution.
+> Never paste raw terminal dumps—save full logs to `work/logs/<run_id>.log` and reference the path here.
+> When this file grows long, archive older monthly sections into `archive/` during a `GC` pass.
 
-<!-- 条目模板（复制至此处下方使用）：
+<!-- Entry template (copy below this comment):
 
-## YYYY-MM-DD | <run_id>（parent: <parent_id>）
-- **改动与假设（跑前写）**：改了什么、为什么预期它有效。
-- **结果与归因（跑后补）**：关键实测指标、是否达成预期、下一步。
-- **日志 / 产物**：`work/logs/<run_id>.log` | `work/<run_id>/`
+## YYYY-MM-DD | <run_id> (parent: <parent_id>)
+- **Changes & Hypothesis (pre-run)**: What changed relative to parent, and why it is expected to help.
+- **Result & Attribution (post-run)**: Key measured metrics, whether hypothesis held, and next step.
+- **Logs / Artifacts**: `work/logs/<run_id>.log` | `work/<run_id>/`
 
 -->

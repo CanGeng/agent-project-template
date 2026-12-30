@@ -1,26 +1,26 @@
-# STATUS.md — 项目当前快照
+# STATUS.md — Current Project Snapshot
 
-> **铁律：本文件永远覆写更新，控制在 1–2 屏内，禁止无限追加流水账。**
-> 全量运行记录见 `MANIFEST.csv`；假设与过程见 `LOG.md`（若有）；原始日志见 `work/logs/`。
+> **Hard Rule: Always overwrite in place and keep within 1–2 screens. Never turn this file into an append-only changelog.**
+> Full run history lives in `MANIFEST.csv`; hypotheses and narrative live in `LOG.md` (if used); raw logs live in `work/logs/`.
 
-## 1. 当前 SOTA
+## 1. Current SOTA
 
-| 目标/任务 | `run_id` | 核心指标 | 产物路径 | 1 行复现命令 |
+| Target / Task | `run_id` | Key Metrics | Artifact Path | 1-Line Repro Command |
 | :--- | :--- | :--- | :--- | :--- |
-| *(待填)* | — | — | — | — |
+| *(TBD)* | — | — | — | — |
 
-## 2. 已证伪死路（Dead Ends）
+## 2. Falsified Dead Ends
 
-| 方向 / 假设 | 实测数字 | 死因 | 重开条件 |
+| Direction / Hypothesis | Measured Numbers | Root Cause of Failure | Reopen Condition |
 | :--- | :--- | :--- | :--- |
-| *(待填)* | — | — | — |
+| *(TBD)* | — | — | — |
 
-## 3. 已知坑（Pitfalls）
+## 3. Known Pitfalls
 
-格式：`现象 → 原因 → 正确做法`
+Format: `Symptom → Cause → Fix`
 
-- *(待填)*
+- *(TBD)*
 
-## 4. 当前聚焦（最多 3 件）
+## 4. Active Focus (Max 3 Items)
 
-1. *(待填)*
+1. *(TBD)*

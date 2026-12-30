@@ -1,9 +1,9 @@
-## 代码结构（轴 1-D：`code_upstream` 上游原生型）
+## Code Structure (Axis 1-D: `code_upstream` — Upstream-Native Layout)
 
-适用：Lean / `lake`、C++ / `CMake` 等工具链强绑定仓库、外部开源 fork、多子项目合集，或纯理论/研究笔记库。
+Best for: Toolchain-dictated repositories (e.g., Lean / `lake`, C++ / `CMake`), external open-source forks, multi-subproject collections, or pure theory / research note vaults.
 
-### 约束（零目录侵入）
-1. **严格遵循上游原生目录与构建约定**：不要强行套建 `src/`、`tests/`、`lab/`，以免破坏构建系统或增加上游同步冲突。
-2. **仅新增最少量协作锚点**：根目录保留本 `AGENTS.md`（以及按需建立的 `INDEX.md` / `STATUS.md`）。
-3. **一次性探针统一隔离进 `scratch/`**（已在 `.gitignore` 中忽略），验证完遵循闭环清理，禁止把草稿散落进上游源码目录。
-4. 若为纯理论/资料仓库，只用 `INDEX.md` 维护“路径 → 一句话说明”地图，避免重复抄写大段笔记。
+### Constraints (Zero Directory Intrusion)
+1. **Respect Upstream Layout & Build Conventions**: Do NOT force `src/`, `tests/`, or `lab/` directories onto the repo if doing so breaks native tooling or creates upstream merge friction.
+2. **Minimal Collaboration Anchors**: Add only root `AGENTS.md` (plus `INDEX.md` and/or `STATUS.md` as needed).
+3. **Isolate Throwaway Probes in `scratch/`** (gitignored): Follow close-the-loop cleanup after verification; never scatter scratch scripts across upstream source directories.
+4. For pure theory or reference vaults, maintain a lightweight `path → one-line description` map in `INDEX.md` instead of duplicating long notes.

@@ -1,10 +1,10 @@
-# AGENTS.md — 未初始化模板路由
+# AGENTS.md — Uninitialized Template Router
 
-> 本仓库尚未初始化为具体项目。**在完成初始化之前，禁止开始编写业务/实验代码。**
+> This repository has not yet been initialized for a specific project. **Do NOT write any application or experiment code until initialization is complete.**
 
-## 第一步（唯一允许的动作）
+## First Step (Only Permitted Action)
 
-1. 完整阅读 [`INIT.md`](INIT.md)。
-2. 根据用户的项目描述，输出 **两轴选型提案**（轴 1 代码结构：`Flat / Stage-Seam / DIP / Upstream`；轴 2 计算实验记录开关：`Off / On`）以及最小初始目录和跟踪文件清单。
-3. **停下来等待用户确认或改选**。
-4. 得到确认后，按 `INIT.md` 合成专属 `AGENTS.md`、生成最小骨架，并**删除 `INIT.md`、`base/`、`presets/`、`templates/`** 完成自清理。
+1. Read [`INIT.md`](INIT.md) in full.
+2. Based on the user's project description, propose a **Two-Axis Configuration** (Axis 1 Code Structure: `Flat / Stage-Seam / DIP / Upstream`; Axis 2 Computational Experiment Artifacts: `Off / On`) along with the minimal initial directories and tracking files.
+3. **Stop and wait for user approval or adjustment.**
+4. Once approved, compose the project-specific `AGENTS.md`, scaffold the minimal layout per `INIT.md`, and **self-clean by deleting `INIT.md`, `base/`, `presets/`, and `templates/`**.

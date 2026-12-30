@@ -1,12 +1,12 @@
-# INDEX.md — 项目资料与外部资产索引
+# INDEX.md — Project Assets & External Reference Index
 
-> 只记录「路径 → 一句话说明」，旧文件原地保留不乱搬。新运行状态统一记入 `MANIFEST.csv` 与 `STATUS.md`。
+> Record only `path → one-line description`. Keep legacy files where they are rather than reorganizing blindly. Track active run states in `MANIFEST.csv` and `STATUS.md`.
 
-## 数据与基线
-- *(示例格式：`data/raw/` — 原始只读输入数据与来源说明)*
+## Data & Baselines
+- *(Example: `data/raw/` — Read-only raw input datasets and provenance notes)*
 
-## 参考实现与文献
-- *(待填)*
+## Reference Implementations & Literature
+- *(TBD)*
 
-## 归档与历史遗留
-- *(待填)*
+## Archives & Legacy Assets
+- *(TBD)*

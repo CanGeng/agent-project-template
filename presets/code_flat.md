@@ -1,15 +1,15 @@
-## 代码结构（轴 1-A：`code_flat` 极简平铺型）
+## Code Structure (Axis 1-A: `code_flat` — Minimal Flat Layout)
 
-适用：工具 / CLI、单模块脚本、以及边界尚未摸清的早期探索项目（默认起点，防过度设计）。
+Best for: CLI tools, single-module utilities, and early-stage exploratory projects whose module boundaries are not yet clear (default starting point to prevent premature abstraction).
 
 ```text
-src/     # 按职责平铺少量清晰模块 + 1 个主入口文件
-tests/   # 与模块对应的快速校验/单测
-lab/     # Explore 模式一次性探针隔离区（不进 Git）
-work/    # 运行产物、缓存与日志（不进 Git）
+src/     # A small set of focused modules + 1 primary entrypoint
+tests/   # Fast verification / unit tests matching each module
+lab/     # Isolated throwaway probes for Explore mode (gitignored)
+work/    # Runtime outputs, caches, and logs (gitignored)
 ```
 
-### 约束与演进原则
-- `src/` 严禁 `import lab/`；不要为了“看起来正规”强拆空的 `utils/`、`helpers/`、`interfaces/` 层。
-- **三法则（Rule of Three）**：同类变体或模块边界凑够 3 个稳定实例前，**禁止提前抽抽象基类或配置框架**；边界清晰后，在某次 `GC` 轮次再决定是否升级为 `Stage-Seam` 或 `DIP`。
-- 入口文件只负责参数解析、调用模块与打印/写盘，不混入核心算法逻辑。
+### Constraints & Evolution Rules
+- `src/` must NEVER import from `lab/`. Do not create empty `utils/`, `helpers/`, or `interfaces/` directories just to look formal.
+- **Rule of Three**: Do NOT introduce abstract base classes or configuration frameworks until at least 3 stable variants share a proven boundary. When boundaries stabilize, upgrade to `Stage-Seam` or `DIP` during a dedicated `GC` pass.
+- Keep the entrypoint thin: argument parsing, module invocation, and output/persistence only—no core algorithmic logic.

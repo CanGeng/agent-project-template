@@ -1,43 +1,43 @@
-# INIT.md — 新项目初始化协议（给初始化 Agent）
+# INIT.md — Project Initialization Protocol (For the Initializing Agent)
 
-按以下 4 步顺序执行，**严禁跳过第 2 步直接建目录或删模板文件**。
+Execute the following 4 steps in strict order. **NEVER skip Step 2 to create directories or delete template files prematurely.**
 
-## 第 1 步：读需求并输出选型提案（`<= 10` 行）
+## Step 1: Read Requirements & Propose Selection (`<= 10` lines)
 
-阅读用户的项目背景后，对照 `README.md` 的两轴选型表，仅输出一份极简提案，包含：
+Read the user's project context, consult the two-axis table in `README.md`, and output a concise proposal covering:
 
-1. **轴 1（代码结构）**：在 `code_flat` / `code_stage` / `code_dip` / `code_upstream` 中选一个并写一句理由。
-   - **防过度设计原则**：拿不准边界或处于早期探索期时，**一律默认选 `code_flat`**，等后续 `GC` 再演进。
-2. **轴 2（计算实验记录开关）**：`Off` 或 `On`（`exp_artifacts`）。
-   - 凡需要系统记录多轮计算实验对比、或产出运行目录/checkpoint 需要长期封存复用、不能原地覆盖的（无论本地还是远端集群），选 `On`。
-3. **最小初始目录树**与**需要复制的台账文件**：
-   - 默认复制 `STATUS.md` + `MANIFEST.csv`；
-   - 若 `Axis 2 = On` 或项目周期长、散落外部资料多，追加 `LOG.md` 和 `INDEX.md`。
+1. **Axis 1 (Code Structure)**: Pick one of `code_flat` / `code_stage` / `code_dip` / `code_upstream` with a one-sentence rationale.
+   - **Anti-Overengineering Rule**: When module boundaries are still unclear or the project is in early exploration, **always default to `code_flat`** and evolve later during a `GC` pass.
+2. **Axis 2 (Computational Experiment Artifacts)**: `Off` or `On` (`exp_artifacts`).
+   - Turn `On` whenever the project requires systematic multi-run experiment comparisons or produces run directories / checkpoints that must be preserved as immutable artifacts rather than overwritten in place (whether local or on a remote cluster).
+3. **Minimal Initial Directories & Tracking Files**:
+   - Copy `STATUS.md` + `MANIFEST.csv` by default.
+   - Also copy `LOG.md` and `INDEX.md` if `Axis 2 = On`, the project spans a long horizon, or scattered external assets/notes need indexing.
 
-## 第 2 步：等待人类拍板
+## Step 2: Wait for Human Sign-Off
 
-输出提案后**立即停手**，等用户确认或改选，不得提前改动任何文件。
+**Stop immediately** after presenting the proposal. Do not modify any files until the user confirms or adjusts the selection.
 
-## 第 3 步：合成项目并建最小骨架
+## Step 3: Compose Project Rules & Minimal Skeleton
 
-用户确认后执行：
+Once confirmed by the user:
 
-1. **合成 `AGENTS.md`**（替换当前路由版），按顺序拼接并按本项目信息补齐环境/校验命令段：
+1. **Compose `AGENTS.md`** (replacing the router version) by concatenating in order and filling in project-specific details:
    - `base/AGENTS.base.md`
-   - 选中的 `presets/code_*.md`
-   - 若 `Axis 2 = On`：追加 `presets/exp_artifacts.md`
-   - 文末追加「本项目环境与校验命令」（语言/venv、核心运行与验证入口、本项目特有红线）
-2. **生成 `.gitignore`**：将 `base/gitignore.base` 复制为 `.gitignore`，按项目技术栈补充/调整忽略项。
-3. **复制台账文件**：仅把确认需要的模板从 `templates/` 复制到项目根目录（若项目已有旧笔记，在 `INDEX.md` 登记路径即可，不要乱搬）。
-4. **创建最小空目录**：
-   - `code_flat` / `code_stage` / `code_dip`：按所选 preset 创建最小目录（均包含 `src/`、`tests/`、`lab/`、`work/`；若 `Axis 2 = On`，补充 `archive/`）。**不要预塞假业务代码或无用示例文件。**
-   - `code_upstream`：**不破坏原生目录结构**，仅创建 `.gitignore` 中的 `scratch/`。
-5. **重写 `README.md`**：精简填写项目目标、目录结构、环境配置、常用命令，移除模板说明内容。
+   - The selected `presets/code_*.md`
+   - `presets/exp_artifacts.md` (if `Axis 2 = On`)
+   - A final `"Project Environment & Verification"` section (language/runtime/venv, primary entrypoints & fast verification commands, and project-specific redlines)
+2. **Generate `.gitignore`**: Copy `base/gitignore.base` to `.gitignore` and tailor entries to the project's stack.
+3. **Copy Tracking Files**: Copy only the confirmed templates from `templates/` to the repository root (if legacy notes already exist, register their paths in `INDEX.md` rather than moving files around).
+4. **Create Minimal Empty Directories**:
+   - For `code_flat` / `code_stage` / `code_dip`: create the minimal directories defined by the chosen preset (each includes `src/`, `tests/`, `lab/`, `work/`; add `archive/` if `Axis 2 = On`). **Do NOT populate dummy boilerplate or placeholder business code.**
+   - For `code_upstream`: **do not alter the upstream directory layout**; only ensure `scratch/` is ignored in `.gitignore`.
+5. **Rewrite `README.md`**: Replace the template documentation with a concise overview of the project goal, directory layout, environment setup, and key commands.
 
-## 第 4 步：过河拆桥（自清理）
+## Step 4: Self-Clean Scaffolding
 
-确认合成后的 `AGENTS.md`、`.gitignore`、台账和 `README.md` 无误后，删除模板脚手架：
+After verifying the composed `AGENTS.md`, `.gitignore`, tracking files, and `README.md`, remove the template scaffolding:
 
-- 删除 `INIT.md`、`base/`、`presets/`、`templates/`。
+- Delete `INIT.md`, `base/`, `presets/`, and `templates/`.
 
-完成后向用户汇报最终目录树与关键约定，**询问是否执行首次 `git commit`（未经明确同意禁止提交或推送）**。
+Report the final directory tree and key conventions to the user, and **ask whether to create the initial `git commit` (never commit or push without explicit approval)**.

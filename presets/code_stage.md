@@ -1,21 +1,21 @@
-## 代码结构（轴 1-B：`code_stage` 阶段流水线型）
+## Code Structure (Axis 1-B: `code_stage` — Stage-Seam Pipeline)
 
-适用：算法竞赛、数值编译、数据处理、机器学习/训练评测流水线。
+Best for: Algorithm competitions, numerical compilation, data processing, and ML training/evaluation pipelines.
 
 ```text
 src/
-├── primitives/   # 第 1 层：无业务依赖的底层数学/算子原语
-├── stages/       # 第 2 层：按计算阶段垂直切分的独立模块
-└── pipeline.py   # 第 3 层：唯一串联各阶段顺序的薄胶水
-tests/            # 与 stages 一一对应的秒级孤立单测（含局部指标输出）
-lab/              # Explore 模式一次性探针隔离区（不进 Git）
-work/             # 运行产物、中间快照、日志（不进 Git）
+├── primitives/   # Layer 1: Domain-agnostic math / operator primitives
+├── stages/       # Layer 2: Vertically sliced, independent computation stages
+└── pipeline.py   # Layer 3: Thin orchestrator wiring stage execution order
+tests/            # Fast, isolated per-stage unit tests (printing local stage metrics)
+lab/              # Isolated throwaway probes for Explore mode (gitignored)
+work/             # Runtime outputs, stage snapshots, and logs (gitignored)
 ```
-*(若项目含多语言性能内核，可在根目录与 `src/` 并列放 `cpp/` 或 `cu/`，保持同样的一元归属。)*
+*(If the project includes compiled native kernels, place `cpp/` or `cu/` alongside `src/` at the root under the same single-ownership discipline.)*
 
-### 依赖与接缝约束
-1. **扁平三层单向依赖**：`primitives/` ← `stages/` ← `pipeline.py`；`src/` 严禁 `import lab/`。
-2. **禁止 stage 横向串门**：`stages/` 下各文件之间严禁互相 `import`；共用逻辑下沉到 `primitives/`。
-3. **纯数据接缝**：阶段之间只通过轻量纯数据（`dataclass` / `NamedTuple` / 数组）在 `pipeline.py` 交接，不传复杂可变对象，不依赖隐式全局状态。
-4. **先孤立再优化**：`Optimize / Debug` 某阶段时，必须能喂入固定上游样本在 `tests/` 中单独验证该阶段正确性并打印局部开销，确认接缝契约不变后再跑全链路。
-5. **接缝修改一步到位**：变更阶段输入/输出字段时同步更新上下游调用点并删旧字段，禁止保留双套兼容字段。
+### Dependency & Seam Rules
+1. **Flat 3-Layer One-Way Dependency**: `primitives/` ← `stages/` ← `pipeline.py`. `src/` must NEVER import from `lab/`.
+2. **No Lateral Stage Imports**: Files inside `stages/` must NEVER import one another; shared logic moves down into `primitives/`.
+3. **Pure-Data Seams**: Stages exchange only lightweight plain data (`dataclass`, `NamedTuple`, arrays/tensors) inside `pipeline.py`—no complex mutable state or hidden globals.
+4. **Isolate Before Optimizing**: When running `Optimize / Debug` on a stage, feed fixed upstream fixtures into `tests/` to verify correctness and measure local stage cost in seconds before running the full pipeline.
+5. **Atomic Seam Updates**: When changing stage input/output fields, update upstream/downstream call sites and remove deprecated fields in the same edit—never keep dual compatibility fields around.
