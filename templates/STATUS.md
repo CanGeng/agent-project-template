@@ -1,7 +1,7 @@
 # STATUS.md — Current Project Snapshot
 
 > **Hard Rule: Always overwrite in place and keep within 1–2 screens. Never turn this file into an append-only changelog.**
-> Full run history lives in `MANIFEST.csv`; hypotheses and narrative live in `LOG.md` (if used); raw logs live in `work/logs/`.
+> Full run history lives in `MANIFEST.csv`; hypotheses and narrative live in `LOG.md` (if used); per-run logs and outputs live under `work/runs/<run_id>/`.
 
 ## 1. Current SOTA
 

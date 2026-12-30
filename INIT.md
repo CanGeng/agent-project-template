@@ -30,8 +30,8 @@ Once confirmed by the user:
 2. **Generate `.gitignore`**: Copy `base/gitignore.base` to `.gitignore` and tailor entries to the project's stack.
 3. **Copy Tracking Files**: Copy only the confirmed templates from `templates/` to the repository root (if legacy notes already exist, register their paths in `INDEX.md` rather than moving files around).
 4. **Create Minimal Empty Directories**:
-   - For `code_flat` / `code_stage` / `code_dip`: create the minimal directories defined by the chosen preset (each includes `src/`, `tests/`, `lab/`, `work/`; add `archive/` if `Axis 2 = On`). **Do NOT populate dummy boilerplate or placeholder business code.**
-   - For `code_upstream`: **do not alter the upstream directory layout**; only ensure `scratch/` is ignored in `.gitignore`.
+   - For `code_flat` / `code_stage` / `code_dip`: create the minimal directories defined by the chosen preset (`src/`, `tests/`, `lab/`, `work/`—subdirectories inside `work/` are created on demand). **Do NOT populate dummy boilerplate or placeholder business code.**
+   - For `code_upstream`: **do not alter the upstream directory layout**; only ensure `scratch/` and `work/` are ignored in `.gitignore`.
 5. **Rewrite `README.md`**: Replace the template documentation with a concise overview of the project goal, directory layout, environment setup, and key commands.
 
 ## Step 4: Self-Clean Scaffolding

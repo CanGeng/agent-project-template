@@ -13,6 +13,7 @@ A lightweight, composable initialization kit designed for **human-directed, AI-a
    - `Research / Audit` — strictly read-only investigation; explicitly separate `[Measured/Proven]` facts from `[Estimated/Hypothesized]` claims.
 2. **Control Complexity via Behavioral Habits & Periodic GC** — no arbitrary hard LOC caps that incentivize unreadable one-liners or premature fragmentation.
 3. **"One Table + One Screen + One Stream" Experiment Tracking** — `MANIFEST.csv` (append-only lineage ledger) + `STATUS.md` (always-overwritten 1–2 screen snapshot) + optional `LOG.md` (reverse-chronological narrative with pre-run hypotheses).
+4. **Lifecycle-Partitioned Artifact Management** — a single unified output root (`work/`: `scratch/`, `runs/<run_id>/`, `shared/`, `deliverables/`) prevents synonymous directory sprawl (`outputs/`, `artifacts/`, `cache/`, `work_v2/`) and orphan "afraid-to-delete" files via deterministic tiered `GC`.
 
 ## Two-Axis Selection Guide
 

@@ -12,7 +12,7 @@ src/
 experiments/    # Sole Wiring Root binding concrete method + adapter + engine + runtime
 tests/          # Contract tests, unit tests, and optional AST import-direction checks
 lab/            # Isolated throwaway probes for Explore mode (gitignored)
-work/           # Read-only raw inputs, outputs, and logs (gitignored)
+work/           # Unified output root: scratch/, runs/<run_id>/, shared/, deliverables/ (gitignored)
 ```
 
 ### One-Way Dependency DAG

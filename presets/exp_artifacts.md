@@ -4,10 +4,10 @@ Best for: Computational experiment projects requiring systematic multi-run compa
 
 > **Key Inversion vs. Code Editing**: Code under `src/` or `scripts/` still evolves **in place** (tracked by Git), whereas **completed experiment/run directories are immutable artifacts**—never overwrite their configs or outputs in place to re-run.
 
-### 1. Immutable Run Directories & Archival
-- Assign every formal run a unique, immutable `run_id` (encoding system/config semantics or sequence number) with its own output directory. To resume or re-run with modified parameters, **always allocate a new `runN/` or `run_id`** and leave prior run inputs/configs intact.
+### 1. Immutable Run Directories & Archival (Overrides Default `GC` Slimming)
+- Assign every formal run a unique, immutable `run_id` (encoding system/config semantics or sequence number) under `work/runs/<run_id>/` (or record `<host>:<path>` in `MANIFEST.csv` when outputs reside on a remote compute host). To resume or re-run with modified parameters, **always allocate a new `runN/` or `run_id`** and leave prior run inputs/configs intact.
 - Once recorded in `MANIFEST.csv`, a `run_id` never changes (its directory may be moved for archival, but its ID is permanent).
-- Do not `rm -rf` superseded or invalid formal run directories; move them into `archive/` and mark `superseded-by:<new_id>` or `invalid` in `MANIFEST.csv`.
+- Unlike standard software projects, historical run outputs are scientific artifacts that may require re-analysis: do **not** `rm -rf` or strip superseded/invalid formal run directories; move them intact into `work/archive/` (or remote cold storage) and mark `superseded-by:<new_id>` or `invalid` in `MANIFEST.csv`.
 
 ### 2. Single Launch & Configuration Template
 - Maintain **one canonical launch/config template** parameterized via config files or environment variables. **Never** clone a new `run_exp_xxx.sh` script per parameter tweak.

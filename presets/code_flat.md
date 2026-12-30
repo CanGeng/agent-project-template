@@ -6,7 +6,7 @@ Best for: CLI tools, single-module utilities, and early-stage exploratory projec
 src/     # A small set of focused modules + 1 primary entrypoint
 tests/   # Fast verification / unit tests matching each module
 lab/     # Isolated throwaway probes for Explore mode (gitignored)
-work/    # Runtime outputs, caches, and logs (gitignored)
+work/    # Unified output root: scratch/, runs/<run_id>/, shared/, deliverables/ (gitignored)
 ```
 
 ### Constraints & Evolution Rules

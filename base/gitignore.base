@@ -13,11 +13,10 @@ __pycache__/
 .env.*
 !.env.example
 
-# Exploration scratchpad, runtime outputs & logs (adjust per project)
+# Exploration scratchpad & unified runtime output root (use !work/deliverables/... only for tiny tracked milestones)
 lab/
 scratch/
 work/
-runs/
 *.log
 
 # Large binaries, checkpoints & archives (use ! to whitelist tracked assets)

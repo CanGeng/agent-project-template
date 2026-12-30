@@ -9,7 +9,7 @@ src/
 └── pipeline.py   # Layer 3: Thin orchestrator wiring stage execution order
 tests/            # Fast, isolated per-stage unit tests (printing local stage metrics)
 lab/              # Isolated throwaway probes for Explore mode (gitignored)
-work/             # Runtime outputs, stage snapshots, and logs (gitignored)
+work/             # Unified output root: scratch/, runs/<run_id>/, shared/, deliverables/ (gitignored)
 ```
 *(If the project includes compiled native kernels, place `cpp/` or `cu/` alongside `src/` at the root under the same single-ownership discipline.)*
 
