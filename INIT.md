@@ -8,8 +8,8 @@
 
 1. **轴 1（代码结构）**：在 `code_flat` / `code_stage` / `code_dip` / `code_upstream` 中选一个并写一句理由。
    - **防过度设计原则**：拿不准边界或处于早期探索期时，**一律默认选 `code_flat`**，等后续 `GC` 再演进。
-2. **轴 2（重算力文物开关）**：`Off` 或 `On`（`compute_hpc`）。
-   - 凡单次任务耗时长（烧集群核时/GPU）或产出 checkpoint/结果目录需要长期封存复用、不能原地覆盖的，选 `On`。
+2. **轴 2（计算实验记录开关）**：`Off` 或 `On`（`exp_artifacts`）。
+   - 凡需要系统记录多轮计算实验对比、或产出运行目录/checkpoint 需要长期封存复用、不能原地覆盖的（无论本地还是远端集群），选 `On`。
 3. **最小初始目录树**与**需要复制的台账文件**：
    - 默认复制 `STATUS.md` + `MANIFEST.csv`；
    - 若 `Axis 2 = On` 或项目周期长、散落外部资料多，追加 `LOG.md` 和 `INDEX.md`。
@@ -25,7 +25,7 @@
 1. **合成 `AGENTS.md`**（替换当前路由版），按顺序拼接并按本项目信息补齐环境/校验命令段：
    - `base/AGENTS.base.md`
    - 选中的 `presets/code_*.md`
-   - 若 `Axis 2 = On`：追加 `presets/compute_hpc.md`
+   - 若 `Axis 2 = On`：追加 `presets/exp_artifacts.md`
    - 文末追加「本项目环境与校验命令」（语言/venv、核心运行与验证入口、本项目特有红线）
 2. **生成 `.gitignore`**：将 `base/gitignore.base` 复制为 `.gitignore`，按项目技术栈补充/调整忽略项。
 3. **复制台账文件**：仅把确认需要的模板从 `templates/` 复制到项目根目录（若项目已有旧笔记，在 `INDEX.md` 登记路径即可，不要乱搬）。

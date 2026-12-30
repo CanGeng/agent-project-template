@@ -20,8 +20,8 @@
 | | `code_stage` | 算法竞赛、数值编译、数据处理、ML 流水线（`primitives ← stages ← pipeline`） |
 | | `code_dip` | 多后端/多运行时切换、仿真与实机解耦、长期工程平台 |
 | | `code_upstream` | 外部开源 fork、Lean/CMake 等强约定工具链、多子项目合集或纯笔记库 |
-| **轴 2：重算力文物开关** | `Off`（默认） | 秒级/分钟级可复现的本地计算与工程项目 |
-| | `On`（`compute_hpc`） | 单次耗时长、烧集群核时/GPU、产出需长期封存复用的任务（如 DFT/MD/MC 计算、LLM 大模型微调） |
+| **轴 2：计算实验记录开关** | `Off`（默认） | 普通软件工程、小工具，或无需长期封存单次运行目录的轻量项目 |
+| | `On`（`exp_artifacts`） | 需要系统记录实验对比、保留不可篡改运行产物的计算实验（本地或远端均可，如数值模拟、参数扫描、DFT/MD/MC、模型训练） |
 
 ## 4 步开新项目
 
@@ -37,5 +37,5 @@
 | `AGENTS.md` | 未初始化路由，把 Agent 引导到 `INIT.md` |
 | `INIT.md` | 初始化 Agent 的 4 步标准执行协议 |
 | `base/` | 通用底座规则（`AGENTS.base.md`）与通用忽略规则（`gitignore.base`） |
-| `presets/` | 4 套代码结构片段（`code_*.md`）+ 1 套重算力文物片段（`compute_hpc.md`） |
+| `presets/` | 4 套代码结构片段（`code_*.md`）+ 1 套计算实验记录片段（`exp_artifacts.md`） |
 | `templates/` | 可按需复制的空白台账（`STATUS.md`、`MANIFEST.csv`、`LOG.md`、`INDEX.md`） |
